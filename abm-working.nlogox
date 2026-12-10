@@ -487,19 +487,12 @@ end
 ;; DEALINGS IN THE SOFTWARE.]]></code>
   <widgets>
     <view x="201" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="0" height="994" showTickCounter="true" patchSize="3.0" fontSize="12" wrappingAllowedY="false" width="559" tickCounterLabel="5 year period" maxPycor="329" updateMode="1" maxPxcor="184" minPxcor="0"></view>
-    <input x="10" multiline="false" y="10" height="60" variable="experiment-name" type="string" width="185" sizeVersion="0"></input>
+    <input x="10" multiline="false" y="10" height="60" variable="experiment-name" type="string" width="185" sizeVersion="0">Base_High-DAR</input>
     <button x="10" y="75" height="33" disableUntilTicks="false" forever="false" kind="Observer" display="output-results" width="185" sizeVersion="0">output-results</button>
     <note x="10" y="108" backgroundDark="0" fontSize="11" width="185" markdown="true" height="40" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">**experiment-name** will be prefix of output csv in **output** folder</note>
     <chooser x="10" y="142" height="45" variable="scenario" current="0" display="scenario" width="185" sizeVersion="0">
       <choice type="string" value="default"></choice>
-      <choice type="string" value="no-landuse-change"></choice>
-      <choice type="string" value="low-uptake"></choice>
-      <choice type="string" value="low-init-intervention"></choice>
-      <choice type="string" value="farm-plan-only"></choice>
-      <choice type="string" value="low-yield"></choice>
-      <choice type="string" value="high-yield"></choice>
-      <choice type="string" value="all-profit-farmers"></choice>
-      <choice type="string" value="all-enviro-farmers"></choice>
+      <choice type="string" value="alt-LUC"></choice>
     </chooser>
     <chooser x="10" y="192" height="45" variable="region" current="1" display="region" width="185" sizeVersion="0">
       <choice type="string" value="Oreti"></choice>
@@ -579,7 +572,7 @@ set-histogram-num-bars 10
 histogram [debt-service-ratio] of farmers ;; with [not debt-free?]</update>
       </pen>
     </plot>
-    <switch x="889" y="569" height="33" on="false" variable="select-interventions?" display="select-interventions?" width="143" sizeVersion="0"></switch>
+    <switch x="889" y="569" height="33" on="true" variable="select-interventions?" display="select-interventions?" width="143" sizeVersion="0"></switch>
     <button x="888" y="608" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="149" display="select-interventions">change-buttons</button>
     <note x="891" y="532" backgroundDark="0" fontSize="12" width="167" markdown="true" height="35" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">This is working at least in part. But ignore it for now!</note>
     <slider x="890" step="5" y="468" max="30" display="mortgage-term" height="33" min="5" direction="Horizontal" default="20.0" variable="mortgage-term" units="years" width="185" sizeVersion="0"></slider>

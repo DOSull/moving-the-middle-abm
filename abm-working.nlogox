@@ -486,14 +486,15 @@ end
 ;; FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 ;; DEALINGS IN THE SOFTWARE.]]></code>
   <widgets>
-    <view x="201" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="0" height="994" showTickCounter="true" patchSize="3.0" fontSize="12" wrappingAllowedY="false" width="559" tickCounterLabel="5 year period" maxPycor="329" updateMode="1" maxPxcor="184" minPxcor="0"></view>
+    <view x="201" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="0" height="994" showTickCounter="true" patchSize="4.159663865546219" fontSize="12" wrappingAllowedY="false" width="611" tickCounterLabel="5 year period" maxPycor="237" updateMode="1" maxPxcor="145" minPxcor="0"></view>
     <input x="10" multiline="false" y="10" height="60" variable="experiment-name" type="string" width="185" sizeVersion="0">Base_High-DAR</input>
     <button x="10" y="75" height="33" disableUntilTicks="false" forever="false" kind="Observer" display="output-results" width="185" sizeVersion="0">output-results</button>
     <chooser x="10" y="142" height="45" variable="scenario" current="0" display="scenario" width="185" sizeVersion="0">
       <choice type="string" value="default"></choice>
       <choice type="string" value="alt-LUC"></choice>
     </chooser>
-    <chooser x="10" y="192" height="45" variable="region" current="1" display="region" width="185" sizeVersion="0">
+    <chooser x="10" y="192" height="45" variable="region" current="0" display="region" width="185" sizeVersion="0">
+      <choice type="string" value="Upper-Piako"></choice>
       <choice type="string" value="Oreti"></choice>
       <choice type="string" value="Waihou-Piako"></choice>
       <choice type="string" value="Rangitaiki"></choice>

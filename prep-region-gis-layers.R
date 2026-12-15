@@ -8,13 +8,13 @@ library(strex)
 library(qgisprocess)
 library(units)
 
-region <- "Waihou-Piako"
+region <- "Upper-Piako"
 
 spatial_folder <- str_glue("/Users/david/Documents/work/mwlr-moving-the-middle/abm/data/spatial")
 region_folder  <- str_glue("{spatial_folder}/{region}")
 src_folder     <- str_glue("{region_folder}/src")
 
-# source parcels data 
+# source parcels data
 parcels_src <- st_read(str_glue("{src_folder}/parcels.shp")) |>
   select(owners) |>
   qgis_run_algorithm_p("native:dissolve", FIELD = "owners", SEPARATE_DISJOINT = TRUE) |>
@@ -22,7 +22,8 @@ parcels_src <- st_read(str_glue("{src_folder}/parcels.shp")) |>
   st_set_geometry("geometry") |>
   mutate(area = st_area(geometry)) |>
   filter(area >= as_units(50e4, "m^2")) |>
-  select(-area)
+  select(-area) |>
+  st_filter(st_read(str_glue("{region_folder}/catchment.shp")) |> st_transform(2193))
 
 parcels_bb <- parcels_src |>
   st_buffer(100) |>
@@ -74,7 +75,7 @@ h <- bb[4] - bb[2]
 xc <- (bb[1] + bb[3]) / 2
 yc <- (bb[2] + bb[4]) / 2
 
-cellsize <- 400
+cellsize <- 100
 nc <- ceiling(w / cellsize)
 nr <- ceiling(h / cellsize)
 

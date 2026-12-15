@@ -60,6 +60,7 @@ to setup-world-dimensions
       user-message (word "Problem reading " join-list (list spatial-data-folder "luc.asc") pathdir:get-separator)
     ]
   ]
+  set hectares-per-patch raster-pixel-resolution * raster-pixel-resolution / 10000
   let x-extent ncols * raster-pixel-resolution
   let y-extent nrows * raster-pixel-resolution
   let x-scale x-extent / min (list max-dimension ncols) ;; max-dimension is in the UI

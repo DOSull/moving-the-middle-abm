@@ -116,6 +116,31 @@ to-report random-binomial [#n #p]
   report x
 end
 
+;; See 
+to-report blue-noise-xy [#n]
+  let xys random-xy-pairs 1
+  foreach range-from-to 1 #n [ i ->
+    let candidate-xys random-xy-pairs ceiling ln (i * (exp 1) * 1.5)
+    set xys lput (item (which-max min-dists-between-pairs candidate-xys xys) candidate-xys) xys
+  ]
+  report xys
+end
+
+to-report random-xy-pairs [#n]
+  report n-values #n [i -> (list random-xcor random-ycor)]
+end
+
+to-report which-max [L]
+  report position max L L
+end
+
+to-report sq-distance-between [#xy1 #xy2] 
+  report sum map [x -> x ^ 2] (map - #xy1 #xy2)
+end
+
+to-report min-dists-between-pairs [#xys1 #xys2]
+  report map [p1 -> min map [p2 -> sq-distance-between p1 p2] #xys2] #xys1
+end
 
 ;; ----------------------------------------------------------------------------
 ;; matrix to lists and back stuff

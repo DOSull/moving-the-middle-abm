@@ -33,7 +33,7 @@ globals [
   hectares-per-patch         ;; probably 16 ha. (40 acres) per cell
   
   geography-from-files?
-  max-dimension
+  max-dimension-x max-dimension-y
   geography-rng-seed
   luc-aggregation-steps
   number-of-farms
@@ -157,8 +157,8 @@ to setup
     clear-drawing
     clear-ticks
   ]
-  set geography-from-files? true
-  set max-dimension 330
+  set geography-from-files? true ;; false ;; NOTE: hard-code to false to use random initialisation
+  set [max-dimension-x max-dimension-y] [225 330]
   set years-per-tick 5
   set hectares-per-patch 16
   set epsilon 1e-16
@@ -188,11 +188,11 @@ to setup
   [ user-message "Problem setting up economic parameters" stop ]
   make-matrix-copies-of-some-data
 
-  carefully [ 
+  ; carefully [ 
     setup-world-dimensions
     setup-geography
-  ] 
-  [ user-message "Problem setting up geography" stop ]
+  ; ] 
+  ; [ user-message "Problem setting up geography" stop ]
 
   setup-results-tables   ;; see mtm-results.nls
   set interventions-selection n-values length interventions [i -> 1]
@@ -486,18 +486,19 @@ end
 ;; FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 ;; DEALINGS IN THE SOFTWARE.]]></code>
   <widgets>
-    <view x="201" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="0" height="994" showTickCounter="true" patchSize="4.159663865546219" fontSize="12" wrappingAllowedY="false" width="611" tickCounterLabel="5 year period" maxPycor="237" updateMode="1" maxPxcor="145" minPxcor="0"></view>
+    <view x="201" wrappingAllowedX="false" y="10" frameRate="30.0" minPycor="0" height="981" showTickCounter="true" patchSize="3.0" fontSize="12" wrappingAllowedY="false" width="412" tickCounterLabel="5 year period" maxPycor="329" updateMode="1" maxPxcor="137" minPxcor="0"></view>
     <input x="10" multiline="false" y="10" height="60" variable="experiment-name" type="string" width="185" sizeVersion="0">Base_High-DAR</input>
     <button x="10" y="75" height="33" disableUntilTicks="false" forever="false" kind="Observer" display="output-results" width="185" sizeVersion="0">output-results</button>
     <chooser x="10" y="142" height="45" variable="scenario" current="0" display="scenario" width="185" sizeVersion="0">
       <choice type="string" value="default"></choice>
       <choice type="string" value="alt-LUC"></choice>
     </chooser>
-    <chooser x="10" y="192" height="45" variable="region" current="0" display="region" width="185" sizeVersion="0">
-      <choice type="string" value="Upper-Piako"></choice>
+    <chooser x="10" y="192" height="45" variable="region" current="1" display="region" width="185" sizeVersion="0">
+      <choice type="string" value="Moakurarua"></choice>
       <choice type="string" value="Oreti"></choice>
-      <choice type="string" value="Waihou-Piako"></choice>
       <choice type="string" value="Rangitaiki"></choice>
+      <choice type="string" value="Upper-Piako"></choice>
+      <choice type="string" value="Waihou-Piako"></choice>
     </chooser>
     <switch x="10" y="275" height="33" on="false" variable="reinitialise?" display="reinitialise?" width="185" sizeVersion="0"></switch>
     <button x="10" y="313" height="33" disableUntilTicks="false" forever="false" kind="Observer" width="90" sizeVersion="0">setup</button>

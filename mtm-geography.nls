@@ -28,8 +28,8 @@ end
 ;; turtles are initialised
 to setup-world-dimensions
   let cell-size 3
-  let ncols 270
-  let nrows 400
+  let ncols 225
+  let nrows 330
   let xll 0
   let yll 0
   let raster-pixel-resolution 3 ;; i.e. the patch cellsize in the NetLogo view
@@ -63,8 +63,8 @@ to setup-world-dimensions
   set hectares-per-patch raster-pixel-resolution * raster-pixel-resolution / 10000
   let x-extent ncols * raster-pixel-resolution
   let y-extent nrows * raster-pixel-resolution
-  let x-scale x-extent / min (list max-dimension ncols) ;; max-dimension is in the UI
-  let y-scale y-extent / min (list max-dimension nrows)
+  let x-scale x-extent / min (list max-dimension-x ncols) ;; max-dimension is in the UI
+  let y-scale y-extent / min (list max-dimension-y nrows)
   let sf max (list x-scale y-scale)
   let x (list 0 (round (x-extent / sf) - 1))
   let y (list 0 (round (y-extent / sf) - 1))
@@ -78,7 +78,9 @@ to setup-world-dimensions
   resize-world item 0 x item 1 x item 0 y item 1 y
   gis:set-world-envelope (list xll (xll + x-extent) yll (yll + y-extent))
   print (word "Setting model dimensions to " x " by " y )
-  set-patch-size cell-size * max-dimension / max (list world-width world-height)
+  let patch-size-x cell-size * max-dimension-x / world-width
+  let patch-size-y cell-size * max-dimension-y / world-height
+  set-patch-size min (list patch-size-x patch-size-y)
 end
 
 
@@ -173,16 +175,22 @@ end
 ;; random process uses random farm centres from sequential spatial inhibition
 ;; and either averaging or a voter model for LUC codes
 to setup-random-geography
+  setup-random-geography-parameters
   set farm-land patch-set patches
   set not-farm-land patch-set nobody
   ;; Use disposable node agents to make voronoi polygon farms
   ;; To avoid teeny tiny farms use sequential-spatial inhibition
   ;; Inhibition distance is 0.4 * expected mean NND for random point process
-  let inhibition-distance 0.4 / (2 * sqrt (number-of-farms / world-width / world-height))
-  print word "Setting inhibition distance for farm centres to " precision inhibition-distance 3
-  create-nodes number-of-farms [ 
-    while [any? other nodes in-radius inhibition-distance] [
-      setxy random-xcor random-ycor 
+  ; let inhibition-distance 0.4 / (2 * sqrt (number-of-farms / world-width / world-height))
+  ; print word "Setting inhibition distance for farm centres to " precision inhibition-distance 3
+  ; create-nodes number-of-farms [ 
+  ;   while [any? other nodes in-radius inhibition-distance] [
+  ;     setxy random-xcor random-ycor 
+  ;   ]
+  ; ]
+  foreach blue-noise-xy number-of-farms [ xy ->
+    create-nodes 1 [
+      setxy item 0 xy item 1 xy
     ]
   ]
   ;; assign temp-id which will be used to make up farms later
@@ -214,11 +222,21 @@ end
 ;; further segregate sets of farm patches into holdings based on luc-code
 to setup-farm-boundaries
   with-local-randomness [
+    ;; NOTE: this partitioning step removed 17 Dec 20226, as I can't why it is required
+    ;; retained because it endured for so long that perhaps it is required?
+    ;; when applied to the random initialisation it causes Netlogo to hang (100%CPU 5GB RAM)
+    ;; I assume because it involves creating 60,000 or so 'node' turtles
+    ; ifelse geography-from-files? [
+    ;   ;; both GIS and random initialisations return patches tagged with temp-id which we 
+    ;   ;; use to identify farms; first, label all connected sets of patches based on temp-id
+    ;   label-connected-regions (list farm-land) [x -> [temp-id] of x] true
+    ; ]
+    ; ask farm-land [ set region-id temp-id ]
+    ; ;; after labelling the farm id is in the region-id patch variable so apply it to farm-id
+    ; ask farm-land [set farm-id region-id]
     ;; both GIS and random initialisations return patches tagged with temp-id which we 
-    ;; use to identify farms; first, label all connected sets of patches based on temp-id
-    label-connected-regions (list farm-land) [x -> [temp-id] of x] true
-    ;; after labelling the farm id is in the region-id patch variable so apply it to farm-id
-    ask farm-land [set farm-id region-id]
+    ;; use to identify farms
+    ask farm-land [ set farm-id temp-id ]
     ;; remove any one pixel farms
     merge-singletons farm-land [x -> [farm-id] of x] [[x y] -> ask x [set farm-id [farm-id] of y]]
     ;; now label sub-farm holdings by luc-code - this could be based on something else
